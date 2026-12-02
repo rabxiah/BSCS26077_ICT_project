@@ -1,0 +1,122 @@
+ICT Lab 13 – Capstone Project Part I
+Name: Rabia Fatima
+Roll Number: BSCS26077
+Project: PDF Question-Answering Chatbot
+
+
+Task 1: Create GitHub repository
+What I did: Created a new GitHub repository and initialized it with a README file.
+Settings: Repository name = BSCS26077_ICT_project.
+Problems and fixes: no problems or fixes faced.
+Result: GitHub repository created successfully.
+
+Task 2: Create a text file for API keys
+What I did: Created a text file using Notepad to store the API keys and Cloudflare Account ID securely.
+Settings: File name = api_keys.txt.
+Problems and fixes: None.
+Result: Created a separate file to store API credentials.
+
+Task 3: Create a Groq account and get an API key
+What I did: Created an account on Groq, opened the API Keys section and generated an API key. Saved the key in api_keys.txt.
+Settings: API key name = ict_lab13.
+Problems and fixes: None.
+Result: Successfully generated and saved the Groq API key.
+
+Task 4: Create a Pinecone account and get an API key
+What I did: Created an account on Pinecone using the free plan. Opened the API Keys section, obtained an API key and saved it in api_keys.txt.
+Settings: Free plan, Pinecone vector database.
+Problems and fixes: None.
+Result: Successfully obtained and saved the Pinecone API key for connecting the chatbot to the vector database.
+
+Task 5: Cloudflare setup
+What I did: Created a Cloudflare account,
+generated a Workers AI API token and copied
+the Account ID.
+Settings:
+Model = @cf/baai/bge-large-en-v1.5
+Embedding dimension = 1024
+model id:@cf/baai/bge-large-en-v1.5id
+Problems and fixes: None
+Result: Cloudflare account and API token created.
+
+Task 6: Open the notebook and set up the connections
+What I did: Uploaded the provided PDF chatbot notebook to Google Colab, saved a copy in Google Drive and renamed it. Added the API credentials for Groq, Pinecone and Cloudflare. Verified the embedding model and updated the Pinecone index name.
+Settings:
+- Notebook name = BSCS26077_ICT_Lab13.ipynb
+- Model = @cf/baai/bge-large-en-v1.5
+- Index name = bscs26077-chunk500
+- Dimension = 1024
+Problems and fixes: Faced an issue while running the Pinecone initialization line. Checked the class name and required imports.
+Result: Notebook configured and ready for execution.
+
+Task 7: Pass the PDF and create the embeddings
+What I did: Installed the required libraries, imported the necessary modules and uploaded the PDF in Google Colab. Extracted the text, divided it into smaller chunks and generated embeddings using Cloudflare. Created a Pinecone index and uploaded the embeddings along with their corresponding text.
+Settings:
+- Chunk size = 500
+- Chunk overlap = 50
+- Embedding dimension = 1024
+- Index name = bscs26077-chunk500
+- Number of chunks = 1253
+Problems and fixes: None.
+Result: PDF text extracted, embeddings generated and stored in the Pinecone vector database successfully.
+
+Task 8: Write your own system prompt
+What I did: Replaced the default system prompt in Section 4 with my own customized prompt using the four ingredients of a good prompt: role, task, rules and response format. Instructed the chatbot to deliver direct, accurate and natural answers without repeatedly mentioning the given context.
+Settings:
+- Role: Question-answering chatbot.
+- Task: Answer questions using information from the PDF.
+- Rules: Avoid made-up information, outside knowledge and unnecessary references to the context.
+- Format: Simple, clear and professional English with consistency and logical flow.
+System prompt:
+you are a chatbot who helps the user to answer the questions
+read the pdf carefully and give the required answer for the asked questions 
+answer should be delivered directly without mentioning the phrases such as "according to the given context" or any other like this. do not use made-up information when it isnt available within the given pdf, simply respond with "i dont have enough information to answer this question"
+answer should be relevant to the question. while answering make sure that simple clear and professional english is used. the answer should have consistency and lgocal flow in it. use bold letters, bullets, inverted commas where necessary
+Problems and fixes: None.
+Result: Successfully added a customized system prompt to control the chatbot's behaviour, accuracy, tone and response format.
+
+Task 9: Create three indexes with different chunk settings
+What I did: Divided the same PDF into smaller parts using three different chunk sizes and overlaps. Created embeddings using Cloudflare and stored them in three separate Pinecone indexes to compare their results.
+Settings:
+Setup A:
+- Chunk size = 200
+- Chunk overlap = 20
+- Index name = bscs26077-chunk200
+- Number of chunks = 3288
+Setup B:
+- Chunk size = 500
+- Chunk overlap = 50
+- Index name = bscs26077-chunk500
+- Number of chunks = 1253
+Setup C:
+- Chunk size = 1000
+- Chunk overlap = 100
+- Index name = bscs26077-chunk1000
+- Number of chunks = 638
+Problems and fixes:
+- Encountered HTTPError 429 (Too Many Requests) while generating embeddings. Created new account on using different mail to get a new account id and api.
+- Encountered a NameError because RecursiveCharacterTextSplitter was not defined after restarting the Colab session. Resolved the issue by running the installation, import and PDF extraction cells again.
+Result: Successfully generated embeddings for the 1000/100 setup. The three indexes are to be verified in the Pinecone dashboard before proceeding to chatbot testing and comparison.
+
+Task 10: Test all three indexes with the same question
+What I did: Tested the chatbot using three different Pinecone indexes and asked the same question in each setup. Recorded the answers and compared their accuracy, completeness, relevance and clarity.
+Settings:
+- Setup A: Chunk size = 200, Overlap = 20
+- Setup B: Chunk size = 500, Overlap = 50
+- Setup C: Chunk size = 1000, Overlap = 100
+Problems and fixes:
+- Encountered several errors while launching and testing the chatbot.
+- Faced an AttributeError related to the Gradio library.
+- Encountered a NameError because some variables were undefined after restarting the Colab session.
+- Checked the Groq logs and discovered that the previously used AI model had been discontinued.
+- Made some necessary changes to the code to resolve errors and make the chatbot functional.
+- Regenerated and updated the API keys multiple times while troubleshooting the connection issues.
+- Changed the runtime from GPU to CPU and restarted the Colab session.
+- Checked the Cloudflare, Pinecone and Groq dashboards to identify possible issues.
+- Reran the required cells and relaunched the chatbot several times until it worked successfully.
+Result: Successfully resolved the errors and generated answers using all three indexes. Setup B (500/50) provided the most complete, informative and well-organized answer to the selected question.
+
+Task 11: Clean the notebook before sharing
+What I did: Removed all private API credentials from the notebook and replaced them with the required placeholders. Checked the cell outputs to ensure that no sensitive information was visible.
+Problems and fixes: No issues encountered during this task.
+Result: Successfully cleaned the notebook and downloaded it in .ipynb format for safe submission to GitHub.
